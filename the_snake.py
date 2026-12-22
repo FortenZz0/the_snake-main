@@ -18,7 +18,7 @@ RIGHT = (1, 0)
 BOARD_BACKGROUND_COLOR = (0, 0, 0)
 
 # Цвет границы ячейки
-BORDER_COLOR = (0, 0, 0)
+BORDER_COLOR = (0, 0, 0)S
 
 # Цвет яблока
 APPLE_COLOR = (255, 0, 0)
@@ -40,32 +40,41 @@ clock = pygame.time.Clock()
 
 
 class GameObject:
+    """Represent a drawable object on the game board."""
+
     def __init__(self, position=(0, 0), body_color=None):
         self.position = position
         self.body_color = body_color
 
     def draw(self):
+        """Draw the object on the game board."""
         pass
 
 
 class Apple(GameObject):
+    """Represent an apple that the snake can eat."""
+
     def __init__(self):
         super().__init__((0, 0), APPLE_COLOR)
         self.randomize_position()
 
     def randomize_position(self):
+        """Place the apple at a random position on the grid."""
         self.position = (
             randint(0, GRID_WIDTH - 1) * GRID_SIZE,
             randint(0, GRID_HEIGHT - 1) * GRID_SIZE,
         )
 
     def draw(self):
+        """Draw the apple on the game board."""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
 
 class Snake(GameObject):
+    """Represent the snake and manage its movement."""
+
     def __init__(self):
         super().__init__(
             (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2),
@@ -74,14 +83,17 @@ class Snake(GameObject):
         self.reset()
 
     def get_head_position(self):
+        """Return the coordinates of the snake's head."""
         return self.positions[0]
 
     def update_direction(self):
+        """Apply the next direction of movement."""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
     def move(self):
+        """Move the snake forward by one grid cell."""
         self.update_direction()
         head_x, head_y = self.get_head_position()
         dx, dy = self.direction
@@ -96,6 +108,7 @@ class Snake(GameObject):
             self.last = self.positions.pop()
 
     def reset(self):
+        """Restore the snake to its initial state."""
         self.length = 1
         self.positions = [self.position]
         self.direction = RIGHT
@@ -103,6 +116,7 @@ class Snake(GameObject):
         self.last = None
 
     def draw(self):
+        """Draw the snake on the game board."""
         for position in self.positions[1:]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
@@ -122,6 +136,7 @@ class Snake(GameObject):
 
 
 def handle_keys(game_object):
+    """Process keyboard input and update the snake's next direction."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -138,6 +153,7 @@ def handle_keys(game_object):
 
 
 def main():
+    """Run the snake game loop."""
     # Инициализация PyGame:
     pygame.init()
     snake = Snake()
@@ -164,25 +180,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-# Функция обработки действий пользователя
-def handle_keys(game_object):
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            raise SystemExit
-        elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_UP and game_object.direction != DOWN:
-                game_object.next_direction = UP
-            elif event.key == pygame.K_DOWN and game_object.direction != UP:
-                game_object.next_direction = DOWN
-            elif event.key == pygame.K_LEFT and game_object.direction != RIGHT:
-                game_object.next_direction = LEFT
-            elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
-                game_object.next_direction = RIGHT
-
-# Метод обновления направления после нажатия на кнопку
-def update_direction(self):
-    if self.next_direction:
-        self.direction = self.next_direction
-        self.next_direction = None
